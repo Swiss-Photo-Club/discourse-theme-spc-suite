@@ -15,6 +15,7 @@ import {
   clearWinnerCache,
   fetchChallengeCategoryTopics,
   findRoundTag,
+  roundFromUrl,
   tagName,
   tagPageUrl,
   tagSlug,
@@ -123,6 +124,11 @@ export default class SpcChallengeAdmin extends Component {
   get visible() {
     if (!this.currentUser?.staff) {
       return false;
+    }
+    // Round pages are where the header link lands since Phase C; they are tag
+    // routes, not discovery ones, so they are matched by URL.
+    if (roundFromUrl(this.router.currentURL || "/")) {
+      return true;
     }
     const route = this.router.currentRoute;
     if (!route?.name?.startsWith("discovery.")) {

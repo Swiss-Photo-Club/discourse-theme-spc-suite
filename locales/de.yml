@@ -473,6 +473,7 @@ de:
       see_all: "Alle ansehen →"
       upcoming: "Demnächst"
       until: "bis %{date}"
+      be_first: "Noch keine Beiträge. Mach den Anfang."
   critique_workspace:
     banner_title: Kritik-Arbeitsplatz
     banner_text: Öffne einen eigenen Arbeitsbereich für deine Kritik – mit Bild, Anfrage und den Notizen der fotografierenden Person direkt daneben.

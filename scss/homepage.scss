@@ -198,6 +198,26 @@ body.navigation-categories:has(#main-outlet > .spc-home-rows:not(.spc-home-rows-
   line-height: 1.3;
 }
 
+/* Challenge row while the open round has no entries: one line and the
+   submit button, in the events line's box. */
+.spc-home-prompt {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 12px 0 0;
+  padding: 14px 16px;
+  background: var(--bg-page);
+  border: 1px solid var(--stroke-1);
+}
+
+.spc-home-prompt__text {
+  color: var(--spc-indigo);
+  font-size: 15px;
+  font-weight: var(--fw-bold);
+}
+
 /* Raised native topic toolbar — shared by homepage and categories. */
 body:is(.navigation-topics, .navigation-categories, .navigation-category) .list-controls {
   width: 100%;

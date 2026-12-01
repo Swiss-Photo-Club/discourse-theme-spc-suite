@@ -473,6 +473,7 @@ en:
       see_all: "See all →"
       upcoming: "Coming up"
       until: "until %{date}"
+      be_first: "No entries yet. Be the first."
   critique_workspace:
     banner_title: Critique Workspace
     banner_text: Open a dedicated space for your critique — with the image, the request and the photographer's notes right beside you.

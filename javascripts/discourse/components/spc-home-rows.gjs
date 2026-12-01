@@ -95,10 +95,14 @@ export default class SpcHomeRows extends Component {
     return isCategoriesHome(this.router);
   }
 
-  // items is { cards } for a photo row, { events } for the events line.
+  // items is { cards } for a photo row, { events } for the events line,
+  // { prompt: true } for an open challenge round with no entries yet.
   row(categoryId, title, items, href) {
     const category = Category.findById(categoryId);
-    if (!category || !(items.cards || items.events).length) {
+    if (
+      !category ||
+      !(items.cards?.length || items.events?.length || items.prompt)
+    ) {
       return null;
     }
     return {
@@ -137,10 +141,12 @@ export default class SpcHomeRows extends Component {
     const cards = newestWithPhoto(entries).map((topic) =>
       photoCard(topic, users)
     );
+    // A round that opened today has only its pinned brief: invite the first
+    // entry rather than drop the row until one arrives.
     return this.row(
       id,
       t("challenge", { theme: round.theme }),
-      { cards },
+      cards.length ? { cards } : { prompt: true },
       round.url
     );
   }
@@ -221,6 +227,13 @@ export default class SpcHomeRows extends Component {
                   </li>
                 {{/each}}
               </ul>
+            {{else if row.prompt}}
+              <div class="spc-home-prompt">
+                <span class="spc-home-prompt__text">{{t "be_first"}}</span>
+                <a class="spc-button spc-button--primary" href="/submit">
+                  {{i18n (themePrefix "monthly_challenge.submit_photo")}}
+                </a>
+              </div>
             {{else}}
               <div class="spc-needs-feedback__row spc-home-row__cards">
                 {{#each row.cards as |card|}}

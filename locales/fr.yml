@@ -469,6 +469,7 @@ fr:
       see_all: "Tout voir →"
       upcoming: "À venir"
       until: "jusqu’au %{date}"
+      be_first: "Aucune photo pour l’instant. Lance-toi !"
   critique_workspace:
     banner_title: Espace de critique
     banner_text: Ouvre un espace dédié à ta critique – avec l'image, la demande et les notes du photographe juste à côté.

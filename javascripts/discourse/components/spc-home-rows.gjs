@@ -86,6 +86,10 @@ export default class SpcHomeRows extends Component {
   @service router;
 
   @tracked rows = [];
+  // True once loading finished with no row at all (every request failed,
+  // typically a 429 from the server's rate limit): Discourse's own category
+  // list then stays visible instead of a blank page.
+  @tracked empty = false;
 
   get shouldShow() {
     return isCategoriesHome(this.router);
@@ -175,12 +179,16 @@ export default class SpcHomeRows extends Component {
     );
     if (!this.isDestroying) {
       this.rows = rows.filter(Boolean);
+      this.empty = !this.rows.length;
     }
   }
 
   <template>
     {{#if this.shouldShow}}
-      <div class="spc-home-rows" {{didInsert this.loadRows}}>
+      <div
+        class="spc-home-rows {{if this.empty 'spc-home-rows--empty'}}"
+        {{didInsert this.loadRows}}
+      >
         {{#each this.rows key="key" as |row|}}
           <section class="spc-home-row" aria-label={{row.title}}>
             <div class="spc-home-row__head">

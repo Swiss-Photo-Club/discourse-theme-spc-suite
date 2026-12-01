@@ -106,7 +106,8 @@ body:is(.navigation-topics, .navigation-categories) .spc-home-doors {
 
 /* Category rows on the Categories tab (Phase E) ----------------------
    After Discourse's controls (order 1), in place of its category list,
-   which is hidden while the rows are mounted. The cards are the "Needs
+   which is hidden while the rows are mounted — unless every row failed to
+   load, when it comes back rather than leaving the page blank. The cards are the "Needs
    feedback" strip's (category-hero.scss); only the row becomes five equal
    columns here instead of a scrolling strip. */
 body.navigation-categories #main-outlet > .spc-home-rows {
@@ -114,7 +115,7 @@ body.navigation-categories #main-outlet > .spc-home-rows {
   width: 100%;
 }
 
-body.navigation-categories:has(#main-outlet > .spc-home-rows)
+body.navigation-categories:has(#main-outlet > .spc-home-rows:not(.spc-home-rows--empty))
   #main-outlet
   > .list-container.--categories {
   display: none;

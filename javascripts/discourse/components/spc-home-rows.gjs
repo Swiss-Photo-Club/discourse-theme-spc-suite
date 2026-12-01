@@ -80,7 +80,7 @@ function upcomingEvents(topics) {
  *
  * Requests: the challenge listing is the one the Monthly Challenge door
  * already fetched; the other three go through the shared category-listing
- * cache. All four only once the rows are in the DOM.
+ * cache. All four only once the rows are in the DOM, and one after another.
  */
 export default class SpcHomeRows extends Component {
   @service router;
@@ -165,22 +165,29 @@ export default class SpcHomeRows extends Component {
     return this.row(id, t("upcoming"), { events });
   }
 
+  // One row at a time, each shown as it arrives. Fired together, the four
+  // listings plus the page's own requests trip the server's per-IP nginx
+  // limit_req and come back 429 — staff worst, since mini-profiler doubles
+  // every request.
   @action
   async loadRows() {
-    const rows = await Promise.all(
-      [
-        this.feedbackRow(),
-        this.challengeRow(),
-        this.eventsRow(),
-        this.introductionsRow(),
-      ].map(
-        (promise) => promise.catch(() => null)
-      )
-    );
-    if (!this.isDestroying) {
-      this.rows = rows.filter(Boolean);
-      this.empty = !this.rows.length;
+    const rows = [];
+    for (const load of [
+      this.feedbackRow,
+      this.challengeRow,
+      this.eventsRow,
+      this.introductionsRow,
+    ]) {
+      const row = await load.call(this).catch(() => null);
+      if (this.isDestroying) {
+        return;
+      }
+      if (row) {
+        rows.push(row);
+        this.rows = [...rows];
+      }
     }
+    this.empty = !rows.length;
   }
 
   <template>
